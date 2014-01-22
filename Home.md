@@ -10,7 +10,7 @@ with the prefix upstream.
 For cherry picking commits, do the following:
 
     git checkout -b cherrypick # throwaway branch
-    gitk upstream/master...master # show all commits in upstream/master not in master
+    gitk master..upstream/master # show all commits in upstream/master not in master
     # Right click on the commit and select cherry pick.
     # compile/test
     git checkout master
