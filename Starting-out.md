@@ -74,7 +74,7 @@ $ $GODIR/bin/go run run.go
 
 ## Rebuild the standard library
 
-If you want to re build the standard library, use this command `$GODIR/bin/go install std". If you want to include the command-line tools, use this command `$GODIR/bin/go install cmd std".
+If you want to re build the standard library, use this command `$GODIR/bin/go install std`. If you want to include the command-line tools, use this command `$GODIR/bin/go install cmd std`.
 
 ## Specifics for our clone
 
