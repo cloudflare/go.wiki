@@ -1,6 +1,6 @@
 # How to start out with cloning Golang
 
-Most of the steps here are taken from the [Golang contribute guide](https://golang.org/doc/contribute.html).
+Most of the steps here are taken from the [Golang contribution guide](https://golang.org/doc/contribute.html).
 These are the steps we took to clone Golang:
 
 * **Step 1**: Clone the Go source code from `go.googlesource.com`: you can check out the Go source repo onto your local file system anywhere you want as long as it's outside your GOPATH. Make sure it's stable by compiling and testing it once:
