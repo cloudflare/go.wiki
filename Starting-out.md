@@ -80,3 +80,14 @@ If you want to re build the standard library, use this command `$GODIR/bin/go in
 
 * We must put any new code on a new branch.
 * We must follow the Golang [commit messages guide](https://golang.org/doc/contribute.html#commit_messages).
+
+## Rebasing
+
+The `cf` branch tracks the latest stable release with all other custom changes on top of it. Once a new release (say, `1.15.5`) is made, the following procedure can be used to update the branch to a newer version:
+
+1. `git rebase go1.15.5`
+2. Resolve the `Add cf tag to VERSION` conflict with `echo -n go1.15.5-devel-cf > VERSION` (adjust version number accordingly) and continue with `git add VERSION && git rebase --continue`
+3. Build and run tests with `cd src && ./all.bash`
+4. Force push to the `cf` branch.
+
+For minor releases, this should go relatively smoothly. For major releases, more conflicts may occur due to evasive changes in the standard library. In any case, merge commits will be dropped as part of the rebase.
