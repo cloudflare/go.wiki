@@ -91,3 +91,16 @@ The `cf` branch tracks the latest stable release with all other custom changes o
 4. Force push to the `cf` branch.
 
 For minor releases, this should go relatively smoothly. For major releases, more conflicts may occur due to evasive changes in the standard library. In any case, merge commits will be dropped as part of the rebase.
+
+Alternatively, you can:
+
+```
+# set the upstram
+ git remote add upstream git@github.com:golang/go.git
+
+# fetch the needed branch
+ git fetch upstream release-branch.go1.15
+
+# rebase 
+  git rebase upstream/release-branch.go1.15
+```
