@@ -95,7 +95,7 @@ For minor releases, this should go relatively smoothly. For major releases, more
 Alternatively, you can:
 
 ```
-# set the upstram
+# set the upstream
  git remote add upstream git@github.com:golang/go.git
 
 # fetch the needed branch
