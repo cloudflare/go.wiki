@@ -104,3 +104,23 @@ Alternatively, you can:
 # rebase 
   git rebase upstream/release-branch.go1.15
 ```
+
+## How to regenerate the TLS testdata
+
+If you need to regenerate the [testdata](https://ieftimov.com/post/testing-in-go-golden-files/) for TLS, you need to:
+
+```
+* Install openssl1.1
+* run `bin/go test -v ./src/crypto/tls/... -update`
+```
+
+If you are using Mac, and you need openssl1.1, you can:
+
+```
+brew update
+brew install openssl@1.1
+echo 'export PATH="/usr/local/opt/openssl@1.1/bin:$PATH"' >> ~/.bash_profile
+# Verify 
+openssl version
+# OpenSSL 1.1.1c
+```
