@@ -117,11 +117,43 @@ If you need to regenerate the [testdata](https://ieftimov.com/post/testing-in-go
 If you are using Mac, and you need openssl1.1, you can:
 
 ```
-brew update
-brew install openssl@1.1
+$ brew update
+$ brew install openssl@1.1
 // Note that this will change to openssl@1.1 everywhere on your system 
-echo 'export PATH="/usr/local/opt/openssl@1.1/bin:$PATH"' >> ~/.bash_profile
+$ echo 'export PATH="/usr/local/opt/openssl@1.1/bin:$PATH"' >> ~/.bash_profile
 # Verify 
-openssl version
+$ openssl version
 # OpenSSL 1.1.1c
 ```
+
+On some cases, you will need to regenerate the tests for deprecated suites. In this case, you will need to install openssl@1.1 from source:
+
+Get the source code from:
+
+```
+  url "https://www.openssl.org/source/openssl-1.1.1i.tar.gz"
+  mirror "https://dl.bintray.com/homebrew/mirror/openssl-1.1.1i.tar.gz"
+  mirror "https://www.mirrorservice.org/sites/ftp.openssl.org/source/openssl-1.1.1i.tar.gz"
+  sha256 "e8be6a35fe41d10603c3cc635e93289ed00bf34b79671a3a4de64fcee00d5242"
+```
+
+These references are taken from the brew [formula](https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/openssl@1.1.rb).
+
+Configure it and install it like so:
+
+```
+    $ ./config enable-weak-ssl-ciphers no-shared --prefix=path-for-the-bin --openssldir=path-for-the-repo
+    $ make
+    $ make test
+    $ make install
+
+```
+
+The bin code will be find where it was defined by the `--prefix` flag. Then, change your path:
+
+```
+$ export PATH="path-to-the-bin:$PATH"
+
+```
+
+
