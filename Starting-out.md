@@ -119,6 +119,7 @@ If you are using Mac, and you need openssl1.1, you can:
 ```
 brew update
 brew install openssl@1.1
+// Note that this will change to openssl@1.1 everywhere on your system 
 echo 'export PATH="/usr/local/opt/openssl@1.1/bin:$PATH"' >> ~/.bash_profile
 # Verify 
 openssl version
