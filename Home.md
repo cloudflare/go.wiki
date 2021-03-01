@@ -1,19 +1,10 @@
-This is the CloudFlare Go repository. We try to follow mainline as close
-as possible but will backport safety critical bug fixes and low-impact
-performance patches.
+This is the Cloudflare Go repository. It is based on and is kept closely in-sync with upstream Go, but includes patches for additional features owned by the Cloudflare Research team. Right now this mainly includes algorithms for post-quantum cryptography and emerging features for TLS, like "Encrypted ClientHello (ECH)" and "Delegated Credentials (DCs)". 
 
-If you need to update the git repository, you can run the update.sh
-script. This will clone the official Google Go mercurial repo and import
-the changes into the git repo. The upstream branches will be imported
-with the prefix upstream.
+# Branches
 
-For cherry picking commits, do the following:
+Different feature sets are needed by different projects/experiments. Thus, each project has a corresponding branch.
 
-    git checkout -b cherrypick # throwaway branch
-    gitk master..upstream/master # show all commits in upstream/master not in master
-    # Right click on the commit and select cherry pick.
-    # compile/test
-    git checkout master
-    git merge cherrypick
-    git branch -d cherrypick
-    git push
+* `cf`: Includes all "upstreamable" changes, i.e., those that features that are likely to be implemented by the Go maintainers one day. It also includes features that are needed by the other branches. Approvers: @claucece; @armfazh; @cjpatton; @Lekensteyn.
+* `cf-tls-1000`: Includes all changes required for TLS termination at the edge. Approvers: @cjpatton; @Lekensteyn. 
+* `cf-internal`: Includes all changes required for TLS termination for orange-to-orange connections. Approvers: @claucece; @armfazh.
+
