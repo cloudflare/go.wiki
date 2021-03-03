@@ -1,6 +1,6 @@
-The goal of the rules below is to establish procedures for landing code in Cloudflare-Go that avoid unnecessary tension and never-ending reviews.
+The goal of the guidelines below is to establish procedures for landing code in Cloudflare-Go that avoid unnecessary tension and never-ending reviews.
 
-## Rules for all PRs
+## All PRs
 
 The following apply to all PRs.
 
@@ -9,7 +9,7 @@ The following apply to all PRs.
 1. Most commit messages have the form "package: Do a thing", e.g., "crypto/tls: Implement draft-ietf-tls-esni-08". The body of the message should summarize what the change does. (Have a look at the git log for examples.)
 
 
-## Rules for adding features
+## Adding features
 
 Most PRs are initiated by an Issue, though things like bug fixes and CIRCL updates may not need an Issue. New features, or re-design of existing ones, always require an Issue. The following rules apply to these PRs:
 
