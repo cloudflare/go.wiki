@@ -16,7 +16,7 @@ Most PRs are initiated by an Issue, though things like bug fixes and CIRCL updat
 1. The discussion of whether to include a new feature, what its requirements are, and how it should be designed are carried out in an Issue. Most of the time, much the design of the feature is prescribed by an RFC or Internet-Draft; when it's not, the assignee of the issue needs to come up with a design and get rough consensus on it.
 1. The Issue discussion also includes any changes to the public API. The assignee must get approval from codeowners for any such changes.
 1. A PR for a new feature is created only when there is rough consensus on how to proceed.
-1. The discussion in the comments of the PR must be limited to code design only; all other comments belong in the intiating Issue. (Bike-shedding on feature design when reviewing a PR is a recipe for disaster.)
+1. The discussion in the comments of the PR must be limited to code design only; all other comments belong in the initiating Issue. (Bike-shedding on feature design when reviewing a PR is a recipe for disaster.)
 
 ## Responsibilities of code owners
 
