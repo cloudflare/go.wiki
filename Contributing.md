@@ -1,5 +1,3 @@
-# Contributing
-
 The goal of the rules below is to establish procedures for landing code in Cloudflare-Go that avoid unnecessary tension and never-ending reviews.
 
 ## Rules for all PRs
