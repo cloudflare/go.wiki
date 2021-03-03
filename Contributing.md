@@ -2,7 +2,7 @@ The goal of the guidelines below is to establish procedures for landing code in 
 
 ## All PRs
 
-The following apply to all PRs.
+The following rules apply to all PRs.
 
 1. Each directory has a set of code owners (see CODEOWNERS). PRs require approval from at least two owners of each directory that is modified. (If the directory has just one code owner, then only that owner's approval is required.)
 1. We welcome comments from external collaborators, especially when they offer expertise we don't have. However, their approval alone is insufficient to land a PR. When there is a disagreement, code owners have the final say.
