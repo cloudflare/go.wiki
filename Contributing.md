@@ -24,6 +24,7 @@ A code owner is someone with subject matter expertise or who owns a service that
 1. There is a lot of code in this repository about which none of us is an expert. We all own this code, so it's on all of us to provide careful reviews. It will often be necessary to study the impacted code in order to ensure we understand how it's changed.
 1. An important consideration for reviews is long-term maintainability. In particular, it's important that changes minimize the difficulty of rebasing "cf" on upstream Go.
 1. With rare exceptions, new features need to be disabled by default. This is to prevent services that depend on Cloudflare-Go from changing in an unexpected way.
+1. Code owners need to respond promptly to Issues and PRs that impact their code.
 
 ## Rights of code owners
 
