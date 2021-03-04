@@ -21,14 +21,14 @@ Most PRs are initiated by an Issue, though things like bug fixes and CIRCL updat
 ## Responsibilities of code owners
 
 A code owner is someone with subject matter expertise or who owns a service that depends on the code. Code owners have the following responsibilities.
-1. There is a lot of code in this repository about which none of us is an expert. We all own this code, so it's on all of us to provide careful reviews. It will often be necessary to study the impacted code in order to ensure we understand how it's changed.
+1. There is a lot of code in this repository about which none of us is an expert. We all own this code, so it's on all of us to provide careful and timely reviews. It will often be necessary to study the impacted code in order to ensure we understand how it's changed.
 1. An important consideration for reviews is long-term maintainability. In particular, it's important that changes minimize the difficulty of rebasing "cf" on upstream Go.
 1. With rare exceptions, new features need to be disabled by default. This is to prevent services that depend on Cloudflare-Go from changing in an unexpected way.
 1. Code owners need to respond promptly to Issues and PRs that impact their code.
 
 ## Rights of code owners
 
-Because code owners are likely to be on the hook for any bugs/vulnerabilities that arise, it's imperative that owners understand the code they're merging. For this reason:
-1. Owners have the right to control the scope of a PR. If it can be reasonably decomposed into multiple discrete steps, and the timeline permits this, then the owner ask this to be done.
-1. Owners set the standard for code clarity and readability. If the assignee or any other reviewer disagrees on a matter of code design, owners have the final say.
+Because code owners are accountable for any bugs or vulnerabilities that arise, it's imperative that owners understand the code they're merging. For this reason:
+1. Owners have the right to control the scope of a PR. If it can be reasonably decomposed into multiple discrete steps, and the timeline permits this, then the owner may ask this to be done.
+1. Owners set the standard for code clarity and readability. If the assignee or any other reviewer disagrees on a matter of code design or implementation details, owners have the final say.
 1. Owners decide if tests have adequate coverage.
