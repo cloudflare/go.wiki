@@ -30,3 +30,4 @@ A code owner is someone with subject matter expertise or who owns a service that
 Because code owners are likely to be on the hook for any bugs/vulnerabilities that arise, it's imperative that owners understand the code they're merging. For this reason:
 1. Owners have the right to control the scope of a PR. If it can be reasonably decomposed into multiple discrete steps, and the timeline permits this, then the owner ask this to be done.
 1. Owners set the standard for code clarity and readability. If the assignee or any other reviewer disagrees on a matter of code design, owners have the final say.
+1. Owners decide if tests have adequate coverage.
