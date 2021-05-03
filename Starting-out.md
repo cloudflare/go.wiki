@@ -160,7 +160,7 @@ In case all of this fails, and you get a lot of timeouts, try:
 
 ```
 1. Run it from go/src/, as '../bin/go test -v ./crypto/tls/... -update'
-2. Make openssl is on the correct path
+2. Make sure openssl is on the correct path
 3. Run 'bin/go build cmd std'
 4. Run './make.bash'
 ```
