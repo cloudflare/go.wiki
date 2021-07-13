@@ -83,12 +83,16 @@ If you want to re build the standard library, use this command `$GODIR/bin/go in
 
 ## Rebasing
 
-The `cf` branch tracks the latest stable release with all other custom changes on top of it. Once a new release (say, `1.15.5`) is made, the following procedure can be used to update the branch to a newer version:
+The `cf` branch tracks the latest stable release with all other custom changes on top of it. Once a new release (say, `1.16.6`) is made, the following procedure can be used to update the branch to a newer version (you'll need write access to the repo):
 
-1. `git rebase go1.15.5`
-2. Resolve the `Add cf tag to VERSION` conflict with `echo -n go1.15.5-devel-cf > VERSION` (adjust version number accordingly) and continue with `git add VERSION && git rebase --continue`
-3. Build and run tests with `cd src && ./all.bash`
-4. Force push to the `cf` branch.
+1. `git checkout origin/cf`
+1. `git checkout -b username/cf-1.16.6`
+1. `git rebase go1.16.6`
+1. Resolve the `Add cf tag to VERSION` conflict with `echo -n go1.16.6-devel-cf > VERSION` (adjust version number accordingly) and continue with `git add VERSION && git rebase --continue`
+1. Build and run tests with `cd src && ./all.bash`
+1. Open a PR for merging your branch into `cf`.
+1. Get necessary approvals.
+4. `git push -f -u origin cf` Be careful! This force-pushes your branch to `cf`. (Should auto-close the PR.)
 
 For minor releases, this should go relatively smoothly. For major releases, more conflicts may occur due to evasive changes in the standard library. In any case, merge commits will be dropped as part of the rebase.
 
@@ -99,10 +103,10 @@ Alternatively, you can:
  git remote add upstream git@github.com:golang/go.git
 
 # fetch the needed branch
- git fetch upstream release-branch.go1.15
+ git fetch upstream release-branch.go1.16
 
 # rebase 
-  git rebase upstream/release-branch.go1.15
+  git rebase upstream/release-branch.go1.16
 ```
 
 ## How to regenerate the TLS testdata
