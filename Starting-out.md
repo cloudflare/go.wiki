@@ -88,7 +88,10 @@ If you want to re build the standard library, use this command `$GODIR/bin/go in
 1. `git checkout origin/cf`
 1. `git checkout -b username/cf-1.16.6`
 1. `git rebase go1.16.6`
-1. Resolve the `Add cf tag to VERSION` conflict with `printf %s`-devel-cf go1.16.6 > VERSION` (adjust version number accordingly) and continue with `git add VERSION && git rebase --continue`
+1. Resolve the `Add cf tag to VERSION` conflict by redoing the `-devel` suffix:
+
+       git reset VERSION && git checkout VERSION && printf '%s' -devel >> VERSION && git add VERSION && git rebase --continue
+
 1. Build and run tests with `cd src && ./all.bash`
 1. Open a PR for merging your branch into `cf`.
 1. Get necessary approvals.
