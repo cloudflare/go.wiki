@@ -87,8 +87,8 @@ If you want to re build the standard library, use this command `$GODIR/bin/go in
 
 1. `git checkout origin/cf`
 1. `git checkout -b username/cf-1.16.6`
-1. `git rebase go1.16.6`
-1. Resolve the `Add cf tag to VERSION` conflict by redoing the `-devel-cf` suffix:
+1. `git rebase go1.16.6` (use `git rebase -i` if needed, see <https://github.com/cloudflare/go/pull/107> for example)
+1. Resolve the `VERSION: add cf tag` conflict by redoing the `-devel-cf` suffix:
 
        git reset VERSION && git checkout VERSION && printf '%s' -devel-cf >> VERSION && git add VERSION && git rebase --continue
 
@@ -106,14 +106,32 @@ Alternatively, you can:
 # set the upstream
  git remote add upstream git@github.com:golang/go.git
 
-# fetch the needed branch
- git fetch upstream release-branch.go1.16
+# fetch the needed tag (or omit it to fetch everything)
+ git fetch upstream go1.17.6
 
-# rebase 
-  git rebase upstream/release-branch.go1.16
+# rebase
+ git rebase go1.17.6
+```
+
+## Testing
+
+The full test suite can be run with: `cd src && ./all.bash`
+
+Since most of our changes only touch a few libraries, generally it is sufficient to: `bin/go test crypto/tls crypto/x509`
+
+As part of `all.bash`, Go normally warns if there are new packages in the standard library. We have disabled checks for `src/circl`. To run these tests manually:
+```
+bin/go test -run=TestDependencies ./src/go/build
+```
+
+As part of `all.bash`, Go checks for new APIs that are not documented in api/go1.X.txt files. Since we have a couple of additions (circl, `crypto/tls#Config` fields, etc.), we have made this check non-fatal. If you are getting `API check` errors such as `Error running API checker: exit status 1`, you can quickly re-run the test with:
+```
+GOROOT="$PWD" bin/go run ./src/cmd/api
 ```
 
 ## How to regenerate the TLS testdata
+
+(Should no longer be needed, we should try as hard as possible to avoid changing the default ClientHello messages.)
 
 If you need to regenerate the [testdata](https://ieftimov.com/post/testing-in-go-golden-files/) for TLS, you need to:
 
