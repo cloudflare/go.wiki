@@ -126,7 +126,7 @@ bin/go test -run=TestDependencies ./src/go/build
 
 As part of `all.bash`, Go checks for new APIs that are not documented in api/go1.X.txt files. Since we have a couple of additions (circl, `crypto/tls#Config` fields, etc.), we have made this check non-fatal. If you are getting `API check` errors such as `Error running API checker: exit status 1`, you can quickly re-run the test with:
 ```
-GOROOT="$PWD" bin/go run ./src/cmd/api
+bin/go tool dist test -run api --no-rebuild
 ```
 
 ## How to regenerate the TLS testdata
